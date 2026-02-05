@@ -1,0 +1,53 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f7f7f7;
+}
+
+.game-board {
+    width: 600px;
+    height: 200px;
+    border-bottom: 2px solid #555;
+    overflow: hidden;
+    position: relative;
+}
+
+#dino {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+}
+
+/* Classe de animação do pulo */
+.animate-jump {
+    animation: jump 0.5s linear;
+}
+
+#cactus {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    bottom: 0;
+    right: -50px;
+    background-image: url('cacto.png'); /* Sua imagem aqui */
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: cactus-move 1.5s infinite linear;
+}
+
+@keyframes jump {
+    0% { bottom: 0; }
+    30% { bottom: 100px; }
+    70% { bottom: 100px; }
+    100% { bottom: 0; }
+}
+
+@keyframes cactus-move {
+    0% { right: -50px; }
+    100% { right: 100%; }
+}
