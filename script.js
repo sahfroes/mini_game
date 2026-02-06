@@ -1,5 +1,6 @@
 const dino = document.getElementById("dino");
 const cactus = document.getElementById("cactus");
+const nuvem = document.getElementById("nuvem");
 const scoreDisplay = document.getElementById("score");
 let score = 0;
 
@@ -22,6 +23,7 @@ document.addEventListener("keydown", (event) => {
 let checkDead = setInterval(() => {
     let dinoTop = parseInt(window.getComputedStyle(dino).getPropertyValue("top"));
     let cactusLeft = parseInt(window.getComputedStyle(cactus).getPropertyValue("left"));
+    let nuvemLeft = parseInt(window.getComputedStyle(nuvem).getPropertyValue("left"));
 
     // Lógica de colisão (ajuste os números conforme o tamanho das suas imagens)
     if (cactusLeft < 90 && cactusLeft > 50 && dinoTop >= 150) {

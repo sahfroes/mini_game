@@ -4,13 +4,13 @@ body {
     align-items: center;
     height: 100vh;
     margin: 0;
-    background-color: #f7f7f7;
+    background-color: #ffffff;
 }
 
 .game-board {
     width: 600px;
     height: 200px;
-    border-bottom: 2px solid #555;
+    border-bottom: 2px solid #000000;
     overflow: hidden;
     position: relative;
 }
@@ -40,6 +40,23 @@ body {
     animation: cactus-move 1.5s infinite linear;
 }
 
+
+#score {
+    font-family: 'Iceland', cursive; /* Nome da fonte exatamente como no Google Fonts */
+    font-size: 24px;               /* Opcional: para dar destaque */
+    color: #333;                   /* Opcional: cor do texto */
+}
+
+
+#nuvem {
+    width: 60px; /* Um pouco maior para facilitar ver */
+    height: auto;
+    position: absolute;
+    bottom: 130px; /* Ajustado para dentro da área visível */
+    right: -60px;
+    animation: mover-nuvem 8s infinite linear; /* Um pouco mais lenta que o cacto */
+    z-index: 1; /* Garante que ela fique atrás ou na frente conforme desejar */
+}
 @keyframes jump {
     0% { bottom: 0; }
     30% { bottom: 100px; }
@@ -50,4 +67,13 @@ body {
 @keyframes cactus-move {
     0% { right: -50px; }
     100% { right: 100%; }
+}
+
+@keyframes mover-nuvem {
+   from {
+        right: -50px;
+    }
+    to {
+        right: 100%; /* Vai até o final da tela à esquerda */
+    }
 }
