@@ -1,10 +1,12 @@
+
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
-    background-color: #ffffff;
+    background: linear-gradient(to bottom, #87CEEB, #ffffff); /* Céu azul gradiente */
 }
 
 .game-board {
@@ -13,6 +15,8 @@ body {
     border-bottom: 2px solid #000000;
     overflow: hidden;
     position: relative;
+    background: url('ground.png') repeat-x bottom; /* Adicionado chão repetitivo, assumindo uma imagem ground.png */
+    background-size: 50px 20px;
 }
 
 #dino {
@@ -21,6 +25,7 @@ body {
     position: absolute;
     bottom: 0;
     left: 50px;
+    z-index: 10;
 }
 
 /* Classe de animação do pulo */
@@ -34,29 +39,29 @@ body {
     position: absolute;
     bottom: 0;
     right: -50px;
-    background-image: url('cacto.png'); /* Sua imagem aqui */
-    background-size: contain;
-    background-repeat: no-repeat;
-    animation: cactus-move 1.5s infinite linear;
+    animation: cactus-move  1.5s infinite linear;
+    z-index: 20;
 }
-
 
 #score {
-    font-family: 'Iceland', cursive; /* Nome da fonte exatamente como no Google Fonts */
-    font-size: 24px;               /* Opcional: para dar destaque */
-    color: #333;                   /* Opcional: cor do texto */
+    font-family: 'Iceland', cursive;
+    font-size: 24px;
+    color: #333;
+    position: absolute;
+    top: 10px;
+    left: 10px;
 }
-
 
 #nuvem {
-    width: 60px; /* Um pouco maior para facilitar ver */
+    width: 60px;
     height: auto;
     position: absolute;
-    bottom: 130px; /* Ajustado para dentro da área visível */
+    bottom: 130px;
     right: -60px;
-    animation: mover-nuvem 8s infinite linear; /* Um pouco mais lenta que o cacto */
-    z-index: 1; /* Garante que ela fique atrás ou na frente conforme desejar */
+    animation: mover-nuvem 8s infinite linear;
+    z-index: 2;
 }
+
 @keyframes jump {
     0% { bottom: 0; }
     30% { bottom: 100px; }
@@ -70,10 +75,6 @@ body {
 }
 
 @keyframes mover-nuvem {
-   from {
-        right: -50px;
-    }
-    to {
-        right: 100%; /* Vai até o final da tela à esquerda */
-    }
+    from { right: -50px; }
+    to { right: 100%; }
 }
